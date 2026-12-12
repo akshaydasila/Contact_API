@@ -1,0 +1,352 @@
+/* Reset & Base Layout */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px; /* Enables true 3D/5D spatial depth */
+  background-color: #030711;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.25), transparent 55%),
+    radial-gradient(circle at 50% 85%, rgba(234, 179, 8, 0.12), transparent 50%),
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  color: #f8fafc;
+  padding: 24px;
+  overflow-x: hidden;
+  position: relative;
+  animation: supersonicGrid 12s linear infinite;
+}
+
+/* Live Rotating Radar Scanner Ring in Background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.22) 0deg,
+    rgba(56, 189, 248, 0.04) 55deg,
+    transparent 90deg,
+    transparent 360deg
+  );
+  z-index: -2;
+  pointer-events: none;
+  animation: radarSpin 7s linear infinite;
+}
+
+/* Secondary Altitude Gyro Ring */
+body::after {
+  content: "";
+  position: fixed;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  border: 1px dashed rgba(234, 179, 8, 0.22);
+  z-index: -1;
+  pointer-events: none;
+  animation: counterSpin 18s linear infinite;
+}
+
+/* Wing-Tip Squadron Header with 3D Elevation */
+h1 {
+  position: relative;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+  padding: 14px 34px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #091e3a 0%, #1d4ed8 50%, #0284c7 100%);
+  border-top: 2px solid #eab308;
+  border-bottom: 2px solid #38bdf8;
+  box-shadow:
+    0 15px 35px rgba(2, 132, 199, 0.45),
+    0 0 20px rgba(56, 189, 248, 0.3);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+  transform-style: preserve-3d;
+  animation: hudFloatTitle 4s ease-in-out infinite alternate;
+}
+
+/* Multi-Dimensional 3D Cockpit HUD Card */
+form {
+  position: relative;
+  transform-style: preserve-3d;
+  background: linear-gradient(160deg, rgba(13, 26, 48, 0.88) 0%, rgba(5, 11, 22, 0.96) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-top: 3px solid #38bdf8;
+  border-bottom: 3px solid #eab308;
+  clip-path: polygon(
+    22px 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% calc(100% - 22px),
+    calc(100% - 22px) 100%,
+    22px 100%,
+    0 calc(100% - 22px),
+    0 22px
+  );
+  padding: 38px 34px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow:
+    0 30px 65px rgba(0, 0, 0, 0.9),
+    0 0 40px rgba(14, 165, 233, 0.22),
+    inset 0 0 25px rgba(56, 189, 248, 0.08);
+  animation: cockpitBoot 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+/* Vertical HUD Laser Scanline Sweeping Across the Card */
+form::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 45%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(56, 189, 248, 0.12),
+    rgba(234, 179, 8, 0.08),
+    transparent
+  );
+  pointer-events: none;
+  animation: hudScanline 4.5s ease-in-out infinite;
+}
+
+/* Subtle IAF Roundel Accent Badge in Top-Right Corner */
+form::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 26px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #16a34a 0% 32%,
+    #ffffff 33% 64%,
+    #f97316 65% 100%
+  );
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.6);
+  opacity: 0.9;
+}
+
+/* 3D Perspective Hover Tilt */
+form:hover {
+  transform: rotateX(3deg) rotateY(-3deg) translateY(-6px) scale(1.015);
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.95),
+    0 0 50px rgba(56, 189, 248, 0.32),
+    inset 0 0 30px rgba(234, 179, 8, 0.1);
+}
+
+/* Hide extra <br> tags */
+form br {
+  display: none;
+}
+
+/* Tactical Instrument Labels */
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #7dd3fc;
+  margin-bottom: 7px;
+  transition: all 0.25s ease;
+}
+
+label::before {
+  content: "✈";
+  color: #eab308;
+  font-size: 0.9rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Target Lock Effect on Active Input */
+label:has(+ input:focus) {
+  color: #eab308;
+  letter-spacing: 2.2px;
+  text-shadow: 0 0 12px rgba(234, 179, 8, 0.7);
+}
+
+label:has(+ input:focus)::before {
+  transform: translateX(4px) scale(1.2);
+}
+
+/* 3D Recessed Input Slots */
+input {
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  background: rgba(3, 8, 18, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-left: 4px solid #0284c7;
+  border-radius: 4px;
+  color: #f8fafc;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  outline: none;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.75);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input::placeholder {
+  color: #475569;
+}
+
+input:hover {
+  border-color: rgba(125, 211, 252, 0.65);
+  transform: translateX(3px);
+}
+
+input:focus {
+  border-color: #eab308;
+  border-left: 4px solid #eab308;
+  background: #02060f;
+  transform: translateX(5px) scale(1.01);
+  box-shadow:
+    0 0 0 3px rgba(234, 179, 8, 0.2),
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 16px rgba(56, 189, 248, 0.18);
+}
+
+/* Afterburner Supersonic Submit Button */
+button[type="submit"] {
+  position: relative;
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, #0369a1 0%, #0284c7 45%, #2563eb 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  border: 1px solid #eab308;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 10px 28px rgba(2, 132, 199, 0.5),
+    0 0 18px rgba(56, 189, 248, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Afterburner Light Streak Across Button */
+button[type="submit"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+}
+
+button[type="submit"]:hover::before {
+  left: 135%;
+}
+
+button[type="submit"]:hover {
+  background-position: right center;
+  border-color: #fde047;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 14px 35px rgba(56, 189, 248, 0.8),
+    0 0 20px rgba(234, 179, 8, 0.65);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* 3D / 5D Animations */
+@keyframes supersonicGrid {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 0 0, 0 40px, 40px 0;
+  }
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counterSpin {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes hudScanline {
+  0% {
+    top: -50%;
+  }
+  100% {
+    top: 130%;
+  }
+}
+
+@keyframes hudFloatTitle {
+  from {
+    transform: translateY(0px) rotateX(0deg);
+  }
+  to {
+    transform: translateY(-5px) rotateX(4deg);
+  }
+}
+
+@keyframes cockpitBoot {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(12deg) scale(0.92) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) scale(1) translateY(0);
+  }
+}
